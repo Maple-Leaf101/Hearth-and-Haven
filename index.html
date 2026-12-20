@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta name="description" content="Hearth & Haven — warm furniture and thoughtful decor for lived-in spaces." />
+  <title>Hearth & Haven | Furniture & Decor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/data.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement-bar">A little warmth for every room <span>·</span> Free standard delivery on eligible small-parcel orders over ₱5,000</div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" data-nav="home" aria-label="Hearth & Haven home">
+      <img src="assets/hearth-haven-logo.png" alt="Hearth & Haven Furniture & Decor" />
+    </a>
+    <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <button class="nav-link active" data-nav="home">Home</button>
+      <button class="nav-link" data-nav="shop">Shop</button>
+      <button class="nav-link" data-category-nav="Living Room">Living Room</button>
+      <button class="nav-link" data-category-nav="Bedroom">Bedroom</button>
+      <button class="nav-link" data-category-nav="Dining Room">Dining Room</button>
+      <button class="nav-link" data-category-nav="Home Office">Home Office</button>
+      <button class="nav-link" data-category-nav="Lighting">Lighting</button>
+      <button class="nav-link" data-category-nav="Home Decor">Home Decor</button>
+    </nav>
+    <div class="header-actions">
+      <label class="header-search" aria-label="Search products"><span>⌕</span><input id="headerSearch" type="search" placeholder="Search pieces..." /></label>
+      <button class="icon-button account-shortcut" id="accountButton" aria-label="My account" title="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 21c.7-4.2 3.2-6.3 7.5-6.3s6.8 2.1 7.5 6.3"></path></svg></button>
+      <button class="icon-button cart-shortcut" id="cartButton" aria-label="Shopping bag" title="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span id="cartCount" class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView" class="page-view">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <p class="eyebrow">THE ART OF FEELING AT HOME</p>
+          <h1>Make room for<br /><em>the moments</em> that matter.</h1>
+          <p class="hero-description">Thoughtful furniture and meaningful details, chosen to make everyday living feel a little more special.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-nav="shop">Shop the collection <span>→</span></button>
+            <button type="button" class="text-button" data-scroll="categories">
+            Explore our rooms <span>↘</span>
+        </button>
+          </div>
+          <div class="hero-note"><span class="tiny-sun">✳</span><span>Warm pieces for lived-in spaces.</span></div>
+        </div>
+        <div class="hero-image-wrap" id="heroCarousel" aria-roledescription="carousel" aria-label="Hearth & Haven room inspiration">
+          <img class="hero-image" id="heroImage" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Warm modern organic living room with a sofa and natural wood accents" />
+          <div class="hero-image-caption"><span id="heroSlideTitle">THE SLOW LIVING EDIT</span><span id="heroSlideCount">01 / 04</span></div>
+          <div class="hero-sticker">Made for<br /><em>your kind</em><br />of home.</div>
+          <button class="hero-arrow hero-arrow-prev" type="button" id="heroPrev" aria-label="Previous room image">‹</button>
+          <button class="hero-arrow hero-arrow-next" type="button" id="heroNext" aria-label="Next room image">›</button>
+          <div class="hero-dots" id="heroDots" aria-label="Choose room image"></div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Store features">
+        <div><span class="trust-icon">✳</span><span>Thoughtfully selected pieces</span></div>
+        <div><span class="trust-icon">⌂</span><span>Delivery that fits your day</span></div>
+        <div><span class="trust-icon">♡</span><span>Made for everyday living</span></div>
+      </section>
+
+      <section class="section-block category-section" id="categories">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR FEEL</p><h2>A room for every <em>kind of living.</em></h2></div><button class="text-button" data-nav="shop">View all pieces <span>→</span></button></div>
+        <div class="category-grid">
+          <button class="category-tile category-living" data-category-nav="Living Room"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Warm living room furniture" loading="lazy" /><span class="category-tile-label"><strong>Living Room</strong><small>Gather a little closer ↗</small></span></button>
+          <button class="category-tile category-bedroom" data-category-nav="Bedroom"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Calm, warm bedroom furniture" loading="lazy" /><span class="category-tile-label"><strong>Bedroom</strong><small>Rest comes naturally ↗</small></span></button>
+          <button class="category-tile category-dining" data-category-nav="Dining Room"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Wood dining table and chairs" loading="lazy" /><span class="category-tile-label"><strong>Dining Room</strong><small>Make space for more ↗</small></span></button>
+          <button class="category-tile category-office" data-category-nav="Home Office"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Warm home office workspace" loading="lazy" /><span class="category-tile-label"><strong>Home Office</strong><small>Make room to focus ↗</small></span></button>
+          <button class="category-tile category-lighting" data-category-nav="Lighting"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80" alt="Warm table lamp lighting" loading="lazy" /><span class="category-tile-label"><strong>Lighting</strong><small>Set the right mood ↗</small></span></button>
+          <button class="category-tile category-decor" data-category-nav="Home Decor"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" alt="Warm home decor details" loading="lazy" /><span class="category-tile-label"><strong>Home Decor</strong><small>The finishing touches ↗</small></span></button>
+        </div>
+      </section>
+
+      <section class="section-block featured-section">
+        <div class="section-heading"><div><p class="eyebrow">THE PIECES YOU LOVE</p><h2>Good things, <em>gathered.</em></h2><p class="section-subtitle">A few thoughtful favorites to make a space feel like yours.</p></div><button class="text-button" data-nav="shop">Shop all <span>→</span></button></div>
+        <div class="product-grid" id="featuredProducts"></div>
+      </section>
+
+      <section class="editorial-banner">
+        <div class="editorial-image"><img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=1300&q=85" alt="Relaxed modern organic interior with wood and soft textures" /></div>
+        <div class="editorial-copy"><p class="eyebrow">A HOME, IN YOUR OWN WAY</p><h2>Not just a place to live. <em>A place to be.</em></h2><p>We believe the best spaces aren't perfect. They're personal. Find the pieces that tell your story, one slow morning and shared evening at a time.</p><button class="button button-outline-light" data-nav="shop">Find your favorites <span>→</span></button></div>
+      </section>
+
+      <section class="newsletter-section"><div><p class="eyebrow">A NOTE FROM HOME</p><h2>Good things are <em>worth sharing.</em></h2><p>Sign up for new arrivals, thoughtful finds, and a little inspiration for your space.</p></div><form id="newsletterForm" class="newsletter-form"><label class="sr-only" for="newsletterEmail">Email address</label><input type="email" id="newsletterEmail" placeholder="Your email address" required /><button class="button button-primary" type="submit">Join our list <span>→</span></button></form></section>
+    </section>
+
+    <section id="shopView" class="page-view hidden">
+      <div class="page-intro"><p class="eyebrow">THE HEARTH & HAVEN COLLECTION</p><h1>Pieces to make a place <em>your own.</em></h1><p>Find your next favorite, from the big pieces to the little details.</p></div>
+      <div class="shop-toolbar"><div class="shop-result-count" id="shopResultCount">All pieces</div><div class="shop-controls"><label class="filter-control"><span>Category</span><select id="categoryFilter"><option value="All">All categories</option><option>Living Room</option><option>Bedroom</option><option>Dining Room</option><option>Home Office</option><option>Lighting</option><option>Home Decor</option></select></label><label class="filter-control"><span>Material</span><select id="materialFilter"><option value="All">All materials</option><option>Wood</option><option>Fabric</option><option>Metal</option><option>Ceramic</option><option>Glass</option><option>Rattan</option></select></label><label class="filter-control"><span>Sort by</span><select id="sortFilter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option><option value="newest">Newest</option></select></label></div></div>
+      <div class="shop-search-row"><label class="shop-search"><span>⌕</span><input id="shopSearch" type="search" placeholder="Search by name, style, or material..." /></label><label class="stock-filter"><input type="checkbox" id="inStockFilter" /> In-stock pieces only</label></div>
+      <div id="shopProductGrid" class="product-grid shop-product-grid"></div>
+      <div id="emptyShopState" class="empty-state hidden"><span>⌕</span><h3>No pieces found just yet.</h3><p>Try another search or clear your filters.</p><button class="button button-outline" id="clearFiltersButton">Clear filters</button></div>
+    </section>
+
+    <section id="accountView" class="page-view hidden">
+      <div class="page-intro compact-intro"><p class="eyebrow">A PLACE TO KEEP THINGS TOGETHER</p><h1>Your <em>account.</em></h1><p>Sign in to view your orders or create an account to get started.</p></div>
+      <div class="account-layout" id="accountContent"></div>
+    </section>
+
+    <section id="ordersView" class="page-view hidden">
+      <div class="page-intro compact-intro"><p class="eyebrow">FROM OUR DOOR TO YOURS</p><h1>Your <em>orders.</em></h1><p>Keep an eye on the little things making their way home.</p></div>
+      <div id="ordersContent" class="orders-content"></div>
+    </section>
+
+    <section id="adminView" class="page-view hidden">
+      <div class="page-intro compact-intro"><p class="eyebrow">STORE MANAGEMENT</p><h1>The <em>back room.</em></h1><p>Manage the product collection, stock levels, and customer orders.</p></div>
+      <div id="adminContent" class="admin-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><div class="footer-brand"><img src="assets/hearth-haven-logo.png" alt="Hearth & Haven" /><p>Warm pieces for lived-in spaces.</p></div><div class="footer-column"><strong>Explore</strong><button data-nav="shop">Shop all</button><button data-category-nav="Living Room">Living room</button><button data-category-nav="Bedroom">Bedroom</button><button data-category-nav="Dining Room">Dining room</button><button data-category-nav="Home Office">Home office</button><button data-category-nav="Lighting">Lighting</button><button data-category-nav="Home Decor">Home decor</button></div><div class="footer-column"><strong>Your space</strong><button data-nav="account">My account</button><button data-nav="orders">Order history</button><button id="footerAdminButton">Store management</button></div><div class="footer-note"><p class="eyebrow">A LITTLE MORE AT HOME</p><p>Thoughtful pieces, cozy corners, and all the moments in between.</p><span>Made with care, for the everyday.</span></div></div>
+    <div class="footer-bottom"><span>© <span id="currentYear"></span> Hearth & Haven. All rights reserved.</span><span>Warm pieces for lived-in spaces.</span></div>
+  </footer>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span id="drawerCartCount">(0)</span></h2></div><button class="close-button" id="closeCartButton" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartFooter" class="cart-footer"></div>
+  </aside>
+
+  <div id="productModal" class="modal-shell hidden" role="dialog" aria-modal="true" aria-label="Product details"><div class="modal-card product-modal-card"><button class="close-button modal-close" data-close-modal aria-label="Close">×</button><div id="productModalContent"></div></div></div>
+  <div id="checkoutModal" class="modal-shell hidden" role="dialog" aria-modal="true" aria-label="Checkout"><div class="modal-card checkout-modal-card"><button class="close-button modal-close" data-close-modal aria-label="Close">×</button><div id="checkoutModalContent"></div></div></div>
+  <div id="confirmationModal" class="modal-shell hidden" role="dialog" aria-modal="true" aria-label="Order confirmation"><div class="modal-card confirmation-card"><div id="confirmationContent"></div></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
