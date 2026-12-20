@@ -110,7 +110,7 @@ For a quick end-to-end demonstration:
 
 ---
 
-## 6. Resetting the demo data
+## 4. Resetting the demo data
 
 The website saves test data in the browser. To start the demonstration from a clean state, clear the site's local storage using the browser's developer tools, then reload the website. This removes saved test accounts, cart contents, orders, newsletter entries, and locally changed product/stock data. The demo manager account and original sample catalog are recreated when the app starts.
 
